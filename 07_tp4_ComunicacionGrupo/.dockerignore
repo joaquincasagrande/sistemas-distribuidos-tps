@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.env
+guia.py
+bitacora.md
+*.pdf
+repo.txt
+consigna.md

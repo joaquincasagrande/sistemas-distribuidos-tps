@@ -1,0 +1,76 @@
+services:
+  nodo1:
+    build: .
+    container_name: tp4_nodo1_coordinador
+    command: python nodo1.py
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ID=nodo1
+      - MULTICAST_GROUP=224.1.1.1
+      - MULTICAST_PORT=5007
+      - COORDINATOR_PORT=6000
+      - EXPECTED_MEMBERS=2
+    networks:
+      - red_grupo
+
+  nodo2:
+    build: .
+    container_name: tp4_nodo2
+    command: python nodo2.py
+    stdin_open: true
+    tty: true
+    depends_on:
+      - nodo1
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ID=nodo2
+      - MULTICAST_GROUP=224.1.1.1
+      - MULTICAST_PORT=5007
+      - COORDINATOR_HOST=nodo1
+      - COORDINATOR_PORT=6000
+    networks:
+      - red_grupo
+
+  nodo3:
+    build: .
+    container_name: tp4_nodo3
+    command: python nodo3.py
+    stdin_open: true
+    tty: true
+    depends_on:
+      - nodo1
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ID=nodo3
+      - MULTICAST_GROUP=224.1.1.1
+      - MULTICAST_PORT=5007
+      - COORDINATOR_HOST=nodo1
+      - COORDINATOR_PORT=6000
+    networks:
+      - red_grupo
+
+  externo:
+    build: .
+    container_name: tp4_externo
+    command: python externo.py
+    stdin_open: true
+    tty: true
+    depends_on:
+      - nodo1
+    volumes:
+      - .:/app
+    environment:
+      - NODE_ID=externo
+      - COORDINATOR_HOST=nodo1
+      - COORDINATOR_PORT=6000
+    networks:
+      - red_grupo
+
+networks:
+  red_grupo:
+    driver: bridge
