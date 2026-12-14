@@ -1,0 +1,35 @@
+# Variables de entorno (nunca commitear credenciales)
+# Variables de entorno (nunca commitear credenciales)
+.env
+.env.*
+!.env.example
+
+# Dependencias, build y caches de Node/TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+.eslintcache
+logs/
+*.log
+npm-debug.log*
+
+# Editor y sistema operativo
+.vscode/
+.DS_Store
+Thumbs.db
+.env.*
+!.env.example
+
+# Dependencias, build y caches de Node/TypeScript
+node_modules/
+dist/
+*.tsbuildinfo
+.eslintcache
+logs/
+*.log
+npm-debug.log*
+
+# Editor y sistema operativo
+.vscode/
+.DS_Store
+Thumbs.db

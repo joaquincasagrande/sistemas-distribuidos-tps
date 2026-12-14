@@ -1,0 +1,53 @@
+{
+  "name": "api-rest-loopback",
+  "version": "0.0.1",
+  "description": "api-rest-loopback",
+  "keywords": [
+    "loopback-application",
+    "loopback"
+  ],
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": {
+    "node": "20 || 22 || 24"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "clean": "rimraf --glob dist *.tsbuildinfo .eslintcache",
+    "pretest": "npm run rebuild",
+    "openapi-spec": "node ./dist/openapi-spec",
+    "prestart": "npm run rebuild",
+    "start": "node -r source-map-support/register .",
+    "prepare": "npm run build",
+    "rebuild": "npm run clean && npm run build"
+  },
+  "repository": {
+    "type": "git"
+  },
+  "author": "Joaquin Casagrande <joacocasagrande4@gmail.com>",
+  "license": "",
+  "files": [
+    "README.md",
+    "dist",
+    "src",
+    "!*/__tests__"
+  ],
+  "dependencies": {
+    "@loopback/boot": "^9.0.1",
+    "@loopback/core": "^8.0.1",
+    "@loopback/repository": "^9.0.1",
+    "@loopback/rest": "^16.0.1",
+    "@loopback/rest-explorer": "^9.0.1",
+    "dotenv": "^18.0.10",
+    "loopback-connector-mongodb": "^8.0.4",
+    "tslib": "^2.0.0"
+  },
+  "devDependencies": {
+    "@loopback/testlab": "^9.0.1",
+    "@types/node": "^20.19.43",
+    "rimraf": "^5.0.10",
+    "source-map-support": "^0.5.21",
+    "typescript": "npm:@typescript/typescript6@~6.0.2"
+  }
+}
