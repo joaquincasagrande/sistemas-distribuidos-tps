@@ -1,0 +1,20 @@
+services:
+  inventory-service:
+    build: ./InventoryService
+    container_name: inventory-service
+    networks:
+      - ecommerce-network
+
+  orders-service:
+    build: ./OrdersService
+    container_name: orders-service
+    ports:
+      - "8080:8080"
+    depends_on:
+      - inventory-service
+    networks:
+      - ecommerce-network
+
+networks:
+  ecommerce-network:
+    driver: bridge
