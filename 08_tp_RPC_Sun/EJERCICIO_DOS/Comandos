@@ -1,0 +1,8 @@
+rpcgen -N calcular.x
+gcc -I/usr/include/tirpc -c calcular_clnt.c
+gcc -I/usr/include/tirpc -c calcular_svc.c
+gcc -I/usr/include/tirpc -c calcular_xdr.c
+gcc -I/usr/include/tirpc -c cliente.c
+gcc -I/usr/include/tirpc -c servidor.c
+gcc -o cliente calcular_clnt.o calcular_xdr.o cliente.o -ltirpc
+gcc -o servidor calcular_svc.o calcular_xdr.o servidor.o -ltirpc
